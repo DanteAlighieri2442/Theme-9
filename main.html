@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <style>
+    body {
+        display: flex;
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center; 
+        height: 50vh; 
+        margin: 0;
+    }
+    .input {
+        margin: 10px 0; 
+        width: 300px;
+        height: 40px;
+        font-size: 16px;
+        padding: 8px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    .input:focus {
+        border-color: #66afe9;
+        outline: none;
+        box-shadow: 0 0 8px rgba(102, 175, 233, 0.6);
+    }
+</style>
+</head>
+<body>
+    <style>
+    body {
+        display: flex;
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center; 
+        height: 50vh; 
+        margin: 0;
+    }
+    .button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .input {
+        margin: 10px 0; 
+        width: 300px;
+        height: 40px;
+        font-size: 16px;
+        padding: 8px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    .input:focus {
+        border-color: #66afe9;
+        outline: none;
+        box-shadow: 0 0 8px rgba(102, 175, 233, 0.6);
+    }
+</style>
+    <input class="input" id="inputField" placeholder="Введіть число">
+    <input class="input" id="inputField_2" placeholder="Введіть 2 значення вiд 0 до 1">
+    <input class="input" id="inputField_3" placeholder="Введіть діапазон (максимальне число)">
+    <button class="button"  id="btn">Генерувати випадкові числа</button>
+    <script>
+        const inputField = document.getElementById('inputField'); 
+        inputField.addEventListener('change', () => {
+            const value = inputField.value.trim(); 
+            if (value === '') {
+                alert('Введення скасовано.');
+                inputField.placeholder = 'Введення скасовано.';
+            } else if (isNaN(value)) {
+                alert('Будь ласка, введіть число.');
+                inputField.value = '';
+            } else {
+                alert(`Ви ввели число: ${value}`);
+                inputField.placeholder = `Ви ввели: ${value}`;
+            }
+        });
+
+        document.getElementById('inputField_2').addEventListener('change', () => {
+            const value = inputField_2.value.trim();
+            const numbers = value.split(',');
+            if (numbers.length !== 2) {
+                alert('Введіть два числа, розділені комою.');
+                inputField_2.value = '';
+                return;
+            }
+
+            const num1 = parseFloat(numbers[0].trim());
+            const num2 = parseFloat(numbers[1].trim());
+
+            if (isNaN(num1) || isNaN(num2) || num1 < 0 || num1 > 1 || num2 < 0 || num2 > 1) {
+                alert('Введіть два числа від 0 до 1, розділені комою.');
+                inputField_2.value = '';
+            } else {
+                const sum = (num1 + num2).toFixed(10);
+                alert(`Сума: ${sum}`);
+            }
+        });
+
+
+        
+        const inputField_3 = document.getElementById('inputField_3');
+        inputField_3.addEventListener('change', () => { //addEventListener я знаю що ми ще не вчили, ця штука додає обробник події на зміну значення інпуту
+            const range = parseInt(inputField_3.value.trim(), 10);
+
+            if (isNaN(range) || range <= 0) {
+                alert('Будь ласка, введіть коректне число більше 0 для діапазону.');
+                inputField_3.value = '';
+                return;
+            }
+
+            guessGame(range);
+        });
+
+        function guessGame(maxRange) {
+            const secret = Math.floor(Math.random() * (maxRange + 1));
+            let attempts = 0;
+
+            while (true) {
+                const s = prompt(`Вгадайте число від 0 до ${maxRange}:`);
+                if (s === null) { 
+                    alert(`Гра скасована. Загадане число було: ${secret}`);
+                    break; 
+                }
+                const g = parseInt(s, 10);
+                attempts++;
+                if (isNaN(g)) { 
+                    alert("Введіть число."); 
+                    continue; 
+                }
+                if (g === secret) { 
+                    alert(`Вірно! Ви вгадали число ${secret} за ${attempts} спроб.`);
+                    break; 
+                }
+                alert(g > secret ? "Загадане число менше." : "Загадане число більше.");
+            }
+        }
+
+         function r(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        document.getElementById('btn').onclick = function () {
+            const a = r(10, 99);
+            const b = r(10, 99);
+            const low = Math.min(a, b), high = Math.max(a, b);
+            const inside = [null, null, null];
+
+            for (let i = 0; i < 3; i++) {
+                if (high - low > 1) {
+                    inside[i] = r(low + 1, high - 1);
+                } else {                    
+                    inside[i] = r(low, high);
+                }
+            }
+
+            alert(`Межі: ${a}, ${b} (інтервал ${low}–${high}).\nЧисла всередині: ${inside.join(', ')}`);
+        };
+    </script>
+</body>
+</html>
